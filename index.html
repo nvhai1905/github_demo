@@ -1,2 +1,239 @@
-<h1> Hai dep zai vai lon </h1>
-<p>a hai dz vai dai</p>
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Porsche Market</title>
+
+<style>
+
+body{
+    font-family: Arial;
+    margin:0;
+    padding:0;
+
+    background-image:url("https://images.unsplash.com/photo-1617654112322-3b9c7a509179");
+    background-size:cover;
+    background-attachment:fixed;
+}
+
+header{
+    background:rgba(0,0,0,0.8);
+    color:white;
+    text-align:center;
+    padding:20px;
+    font-size:28px;
+}
+
+.filter{
+    background:white;
+    padding:15px;
+    display:flex;
+    gap:15px;
+    justify-content:center;
+}
+
+.container{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:20px;
+    padding:30px;
+}
+
+.car{
+    background:white;
+    width:300px;
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:0 5px 15px rgba(0,0,0,0.3);
+}
+
+.car img{
+    width:100%;
+}
+
+.info{
+    padding:15px;
+}
+
+.price{
+    color:red;
+    font-size:20px;
+}
+
+.stock{
+    color:green;
+}
+
+button{
+    background:black;
+    color:white;
+    border:none;
+    padding:10px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#444;
+}
+
+</style>
+</head>
+
+
+<body>
+
+<header>
+🚗 Porsche Marketplace
+</header>
+
+
+<div class="filter">
+
+<select id="priceFilter">
+<option value="all">Tất cả giá</option>
+<option value="low">Dưới 3 tỷ</option>
+<option value="high">Trên 3 tỷ</option>
+</select>
+
+<select id="versionFilter">
+<option value="all">Tất cả version</option>
+<option value="911">911</option>
+<option value="cayenne">Cayenne</option>
+<option value="taycan">Taycan</option>
+</select>
+
+<select id="conditionFilter">
+<option value="all">Mới + Cũ</option>
+<option value="new">Xe mới</option>
+<option value="used">Xe cũ</option>
+</select>
+
+<button onclick="filterCars()">Lọc</button>
+
+</div>
+
+
+
+<div class="container" id="carList"></div>
+
+
+<script>
+
+const cars = [
+
+{
+name:"Porsche 911 Carrera",
+price:3200000000,
+version:"911",
+condition:"new",
+stock:5,
+image:"https://images.unsplash.com/photo-1503376780353-7e6692767b70"
+},
+
+{
+name:"Porsche Cayenne",
+price:2800000000,
+version:"cayenne",
+condition:"used",
+stock:2,
+image:"https://images.unsplash.com/photo-1616788494707-ec28f08d05c3"
+},
+
+{
+name:"Porsche Taycan",
+price:4500000000,
+version:"taycan",
+condition:"new",
+stock:3,
+image:"https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6"
+},
+
+{
+name:"Porsche 911 Turbo",
+price:6000000000,
+version:"911",
+condition:"used",
+stock:1,
+image:"https://images.unsplash.com/photo-1549921296-3c1c7d3d9c5b"
+}
+
+]
+
+
+
+function displayCars(list){
+
+const container = document.getElementById("carList")
+container.innerHTML=""
+
+list.forEach(car=>{
+
+container.innerHTML+=`
+
+<div class="car">
+
+<img src="${car.image}">
+
+<div class="info">
+
+<h3>${car.name}</h3>
+
+<p class="price">
+Giá: ${car.price.toLocaleString()} VND
+</p>
+
+<p class="stock">
+Số lượng: ${car.stock}
+</p>
+
+<p>
+Tình trạng: ${car.condition}
+</p>
+
+<button>Mua xe</button>
+
+</div>
+
+</div>
+
+`
+
+})
+
+}
+
+
+
+function filterCars(){
+
+let price = document.getElementById("priceFilter").value
+let version = document.getElementById("versionFilter").value
+let condition = document.getElementById("conditionFilter").value
+
+let filtered = cars.filter(car=>{
+
+if(price=="low" && car.price>3000000000) return false
+if(price=="high" && car.price<3000000000) return false
+
+if(version!="all" && car.version!=version) return false
+
+if(condition!="all" && car.condition!=condition) return false
+
+return true
+
+})
+
+displayCars(filtered)
+
+}
+
+
+
+displayCars(cars)
+
+</script>
+
+
+</body>
+</html>
